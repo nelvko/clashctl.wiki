@@ -1,6 +1,6 @@
 ### 配置下载失败或无效
 
-- 脚本使用 `wget`、`curl` 命令进行了多次重试下载，下载成功后会使用内核对其进行校验，校验失败后将在本地启动订阅转换服务进行重试，仍无效请检查订阅链接是否为有效的 `clash` 订阅。
+- 脚本使用 `wget`、`curl` 命令进行了多次重试下载，下载成功后会使用内核对配置内容进行校验，若校验失败将在本地启动订阅转换服务进行重试，仍无效请检查订阅链接是否为有效的 `clash` 订阅。
 - 解决：自行将订阅内容写入到配置文件后重新安装。[issue#14](https://github.com/nelvko/clash-for-linux-install/issues/14#issuecomment-2513303276)
 
 ### 安装 `clash` 内核
@@ -9,7 +9,7 @@
 
 安装逻辑：
 
-- `resources/zip/` 路径下无任何内核压缩包时，默认下载安装 `clash` 。
+- `resources/zip/` 路径下无任何内核压缩包时，下载安装 `clash` 。
 - 有且仅有一个内核压缩包时，安装该内核。
 - `clash` 和 `mihomo` 压缩包共存时，优先安装 `mihomo` 。
 
@@ -58,10 +58,13 @@
 ### Web控制台相关
 
 - 无法访问：
-  - 检查端口：云服务器的安全组、防火墙的相应端口都要放行。[issue#51](https://github.com/nelvko/clash-for-linux-install/issues/51)
+  - 检查端口：云服务器安全组、系统防火墙的相应端口都要放行。[issue#51](https://github.com/nelvko/clash-for-linux-install/issues/51)
   - 检查绑定 IP：公网访问建议绑定 `0.0.0.0`。[issue#35](https://github.com/nelvko/clash-for-linux-install/issues/35)
-- 无法登录：确保登录信息填写正确。[issue#40](https://github.com/nelvko/clash-for-linux-install/issues/40#issuecomment-2655735585)
-- `clashui` 使用：[issue#47](https://github.com/nelvko/clash-for-linux-install/issues/47#issuecomment-2660816237)
+- 无法登录：
+  - 确保登录信息填写正确，详见：[issue#40](https://github.com/nelvko/clash-for-linux-install/issues/40#issuecomment-2655735585)
+  - 使用 http 协议访问：[issue](https://github.com/haishanh/yacd/issues/816#issuecomment-1913431004)
+  - 浏览器允许不安全内容：[issue](https://github.com/haishanh/yacd/issues/816#issuecomment-1925564882)
+- `clashui` 使用介绍：[issue#47](https://github.com/nelvko/clash-for-linux-install/issues/47#issuecomment-2660816237)
 
 ### 无法连接外网
 
