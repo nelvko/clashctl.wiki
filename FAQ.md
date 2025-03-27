@@ -70,6 +70,9 @@
 
 - 浏览器无法访问外网：设置里配置代理地址。[issue#60](https://github.com/nelvko/clash-for-linux-install/issues/60#issuecomment-2692151630)
 
+- `git clone / pull / push` 无响应：[启用通过 HTTPS 的 SSH 连接](https://docs.github.com/zh/authentication/troubleshooting-ssh/using-ssh-over-the-https-port#enabling-ssh-connections-over-https)
+
+
 - 无法访问 `Docker` 容器内的服务。[issue#53](https://github.com/nelvko/clash-for-linux-install/issues/53)
 
 - 网络波动：多试几次。[issue#55](https://github.com/nelvko/clash-for-linux-install/issues/55)
