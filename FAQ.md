@@ -17,15 +17,14 @@
 
 ### bash: clashon: command not found
 
-- 原因：使用 `bash install.sh` 执行脚本不会对当前 `shell` 生效。
-- 解决：当前 `shell` 执行下 `bash` 即可。
+- 原因：当前 `shell` 没有加载 `bashrc` 文件。
+- 解决：执行下 `bash` 或 `. ~/.bashrc`。
 
 <details>
 
 <summary>几种运行方式的区别：</summary>
 
-- `bash` 命令运行：当前 `shell` 开启一个子 `shell` 执行脚本，对环境的修改不会作用到当前 `shell`，因此不具备 `clashon`
-   等命令。
+- `bash` 命令运行：当前 `shell` 开启一个子 `shell` 执行脚本，对环境的修改不会作用到当前 `shell`。
 
   ```bash
   # 需要有可执行权限
@@ -35,7 +34,7 @@
   $ bash ./install.sh
   ```
 
-- `shell` 内建命令运行：脚本在当前 `shell` 环境中执行，变量和函数的定义对当前 `shell` 有效，`root` 用户推荐这种方式执行脚本。
+- `shell` 内建命令运行：脚本在当前 `shell` 环境中执行，变量和函数的定义对当前 `shell` 有效。
 
   ```bash
   # 不需要可执行权限，需要读权限
