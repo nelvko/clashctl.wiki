@@ -44,6 +44,19 @@
 
 </details>
 
+### 无法连接外网
+
+- 若无 ipv4 地址，咨询机场客服是否支持 ipv6 入站。
+
+- 浏览器无法访问外网：设置里配置代理地址。[issue#60](https://github.com/nelvko/clash-for-linux-install/issues/60#issuecomment-2692151630)
+
+- `git clone / pull / push` 无响应：[启用通过 HTTPS 的 SSH 连接](https://docs.github.com/zh/authentication/troubleshooting-ssh/using-ssh-over-the-https-port#enabling-ssh-connections-over-https)
+
+- 无法访问 `Docker` 容器内的服务。[issue#53](https://github.com/nelvko/clash-for-linux-install/issues/53)
+
+- 网络波动：多试几次。[issue#55](https://github.com/nelvko/clash-for-linux-install/issues/55)
+
+
 ### ping 不通外网
 
 - `ping` 命令使用的是第三层中的 `ICMP` 协议，不依赖 `clash` 代理的上层 `TCP` 协议。
@@ -64,17 +77,6 @@
   - 使用 http 协议访问：[issue](https://github.com/haishanh/yacd/issues/816#issuecomment-1913431004)
   - 浏览器允许不安全内容：[issue](https://github.com/haishanh/yacd/issues/816#issuecomment-1925564882)
 - `clashui` 使用介绍：[issue#47](https://github.com/nelvko/clash-for-linux-install/issues/47#issuecomment-2660816237)
-
-### 无法连接外网
-
-- 浏览器无法访问外网：设置里配置代理地址。[issue#60](https://github.com/nelvko/clash-for-linux-install/issues/60#issuecomment-2692151630)
-
-- `git clone / pull / push` 无响应：[启用通过 HTTPS 的 SSH 连接](https://docs.github.com/zh/authentication/troubleshooting-ssh/using-ssh-over-the-https-port#enabling-ssh-connections-over-https)
-
-
-- 无法访问 `Docker` 容器内的服务。[issue#53](https://github.com/nelvko/clash-for-linux-install/issues/53)
-
-- 网络波动：多试几次。[issue#55](https://github.com/nelvko/clash-for-linux-install/issues/55)
 
 ### 其他
 
