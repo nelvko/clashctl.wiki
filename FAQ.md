@@ -78,4 +78,5 @@
 
 ### 其他
 
-- 使用的加速链接可能会克隆旧版本。[issue#33](https://github.com/nelvko/clash-for-linux-install/issues/33#issuecomment-2614706406)
+- 使用的加速链接可能会克隆旧版本，更换其他链接。[issue#33](https://github.com/nelvko/clash-for-linux-install/issues/33#issuecomment-2614706406)
+- 校园服务器：无解，请勿再反馈相关 issue。[#142](https://github.com/nelvko/clash-for-linux-install/issues/142#issuecomment-2879622770)
