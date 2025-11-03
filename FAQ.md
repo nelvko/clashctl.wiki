@@ -3,18 +3,6 @@
 - 脚本使用 `wget`、`curl` 命令进行了多次重试下载，下载成功后会使用内核对配置内容进行校验，若校验失败将在本地启动订阅转换服务进行重试，仍无效请检查订阅链接是否为有效的 `clash` 订阅。
 - 解决：自行将订阅内容写入到配置文件后重新安装。[issue#14](https://github.com/nelvko/clash-for-linux-install/issues/14#issuecomment-2513303276)
 
-### 安装 `clash` 内核
-
-将 `resources/zip/` 路径下的 `mihomo` 内核压缩包移出或删除即可，安装时会自动下载对应架构版本的 `clash` 内核。
-
-安装逻辑：
-
-- `resources/zip/` 路径下无任何内核压缩包时，下载安装 `clash` 。
-- 有且仅有一个内核压缩包时，安装该内核。
-- `clash` 和 `mihomo` 压缩包共存时，优先安装 `mihomo` 。
-
-注意：手动替换内核或其他命令版本时，需从官方渠道获取软件包且**勿重命名**。
-
 ### bash: clashon: command not found
 
 - 原因：当前 `shell` 没有加载 `bashrc` 文件。
@@ -65,7 +53,6 @@
 ### 服务启动失败/未启动
 
 - ~~[端口占用](https://github.com/nelvko/clash-for-linux-install/issues/15#issuecomment-2507341281)~~ 已支持随机分配闲置端口。
-- [系统为 WSL 环境或不具备 systemd](https://github.com/nelvko/clash-for-linux-install/issues/11#issuecomment-2469817217)
 
 ### Web控制台相关
 
