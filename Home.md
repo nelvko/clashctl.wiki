@@ -24,7 +24,7 @@ git clone --branch feat-init --depth 1 https://gh-proxy.com/https://github.com/n
  # 默认安装 mihomo
  bash install.sh
  # 安装 clash
- bash install clash
+ bash install.sh clash
 
  # 容器化安装 mihomo
  bash install.sh docker
