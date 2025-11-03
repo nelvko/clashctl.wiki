@@ -1,27 +1,36 @@
-因为有在服务器上使用代理的需求，试过许多开源脚本，总是遇到各种问题。于是自己动手，丰衣足食：对 `Clash` 内核的安装过程及功能进行了友好封装，使用起来优雅、简单、明确。
-## 一键安装-多架构
+## :sparkles: 功能特性
 
-下述命令仅适用于 `x86_64` 架构，其他架构需修改 `--branch` 指定的分支。可通过 `uname -m` 查询系统架构，其与分支的对应关系如下：
+- **内核选择**：默认安装 `mihomo`，可选安装 `clash`。
+- **用户支持**：兼容 `root` 与普通用户安装。
+- **多架构支持**：自动识别系统架构，下载对应版本的内核与工具。
+- **多系统兼容**：自动检测初始化系统，按需生成 `systemd`、`SysVinit`、`OpenRC` 配置，亦支持在 `AutoDL` 等容器环境内安装。
+- **容器化支持**：可选择以容器方式运行代理内核。
 
-|    分支     |    架构      |
-| :--------: | :---------: |
-|   master   |   x86_64    |
-|  arch-x86  |  i386, ...  |
-| arch-arm64 |   aarch64   |
-| arch-arm32 | armv7l, ... |
+### 🚀 一键安装：
 
 ```bash
-git clone --branch master --depth 1 https://gh-proxy.com/https://github.com/nelvko/clash-for-linux-install.git \
+git clone --branch feat-init --depth 1 https://gh-proxy.com/https://github.com/nelvko/clash-for-linux-install.git \
   && cd clash-for-linux-install \
-  && sudo bash install.sh
+  && bash install.sh
 ```
 
-注：
-- 不同分支之间仅依赖的软件包架构版本不同。
-- 使用了浅克隆大大减少了下载时的仓库体积。
-- 克隆时经由加速链接下载全部依赖。
-- 避免了：境内服务器在克隆时，下载缓慢/`GFW`。
-- <details>
-   <summary>实现了：在没有匡威的情况下买一双匡威！</summary>
-   <img src="https://github.com/user-attachments/assets/fa1a3cd3-6b4d-44d6-8afb-4a9e7cbef8d0"/>
-   </details>
+- 可通过项目根目录下的 `.env` 文件或脚本参数自定义安装选项。
+- `root` / `sudo` 用户：以系统服务方式运行代理内核。
+- 普通用户：使用 `nohup` 启动，后台常驻运行。
+
+**示例：**
+
+```bash
+ # 默认安装 mihomo
+ bash install.sh
+ # 安装 clash
+ bash install clash
+
+ # 容器化安装 mihomo
+ bash install.sh docker
+ # 容器化安装 clash
+ bash install.sh docker clash
+ 
+  # 普通用户提权安装
+ sudo bash install.sh
+```
