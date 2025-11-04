@@ -30,7 +30,4 @@ git clone --branch feat-init --depth 1 https://gh-proxy.com/https://github.com/n
  bash install.sh docker
  # 容器化安装 clash
  bash install.sh docker clash
- 
-  # 普通用户提权安装
- sudo bash install.sh
 ```
