@@ -5,32 +5,8 @@
 
 ### bash: clashon: command not found
 
-- 原因：当前 `shell` 没有加载 `bashrc` 文件。
-- 解决：执行下 `bash` 或 `. ~/.bashrc`。
-
-<details>
-
-<summary>几种运行方式的区别：</summary>
-
-- `bash` 命令运行：当前 `shell` 开启一个子 `shell` 执行脚本，对环境的修改不会作用到当前 `shell`。
-
-  ```bash
-  # 需要有可执行权限
-  $ ./install.sh
-   
-  # 不需要可执行权限，需要读权限
-  $ bash ./install.sh
-  ```
-
-- `shell` 内建命令运行：脚本在当前 `shell` 环境中执行，变量和函数的定义对当前 `shell` 有效。
-
-  ```bash
-  # 不需要可执行权限，需要读权限
-  $ . install.sh
-  $ source uninstall.sh
-  ```
-
-</details>
+- 原因：当前 `shell` 没有加载 `clashctl.sh` 等脚本。
+- 解决：查看 `~/.bashrc` 中是否具有加载 `clashctl.sh` 的命令，然后在当前终端执行下 `bash -i` 或 `. ~/.bashrc`。
 
 ### 无法连接外网
 
@@ -49,10 +25,6 @@
 
 - `ping` 命令使用的是第三层中的 `ICMP` 协议，不依赖 `clash` 代理的上层 `TCP` 协议。
 - 执行 `clashtun on` 开启 `Tun` 模式后可以 `ping` 通，但得到的是 fake ip，原理详见：[clash.wiki](https://clash.wiki/configuration/dns.html#fake-ip)。
-
-### 服务启动失败/未启动
-
-- ~~[端口占用](https://github.com/nelvko/clash-for-linux-install/issues/15#issuecomment-2507341281)~~ 已支持随机分配闲置端口。
 
 ### Web控制台相关
 
