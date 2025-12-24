@@ -59,6 +59,8 @@
 - 无法访问：
   - 检查端口：云服务器安全组、系统防火墙的相应端口都要放行。[issue#51](https://github.com/nelvko/clash-for-linux-install/issues/51)
   - 检查绑定 IP：公网访问建议绑定 `0.0.0.0`。[issue#35](https://github.com/nelvko/clash-for-linux-install/issues/35)
+  - 浏览器打不开控制台时，检查本地是否使用了代理，关闭或设置直连规则：境外代理节点可能会导致请求境内ip失败
+
 - 无法登录：
   - 确保登录信息填写正确，详见：[issue#40](https://github.com/nelvko/clash-for-linux-install/issues/40#issuecomment-2655735585)
   - 使用 http 协议访问：[issue](https://github.com/haishanh/yacd/issues/816#issuecomment-1913431004)
