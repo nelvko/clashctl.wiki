@@ -38,7 +38,7 @@
   - 使用 http 协议访问：[issue](https://github.com/haishanh/yacd/issues/816#issuecomment-1913431004)
   - 浏览器允许不安全内容：[issue](https://github.com/haishanh/yacd/issues/816#issuecomment-1925564882)
 - `clashui` 使用介绍：[issue#47](https://github.com/nelvko/clash-for-linux-install/issues/47#issuecomment-2660816237)
-
+- 使用 https 访问 ui 面板：[issue#516](https://github.com/nelvko/clash-for-linux-install/issues/516)
 ### 其他
 
 - 使用的加速链接可能会克隆旧版本，更换其他链接。[issue#33](https://github.com/nelvko/clash-for-linux-install/issues/33#issuecomment-2614706406)
