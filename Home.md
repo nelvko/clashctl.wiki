@@ -25,12 +25,24 @@ Global Options:
 
 ```bash
 $ clashon
-😼 已开启代理环境
+😼 mihomo 已启动
+😼 终端代理已启用
 
 $ clashoff
-😼 已关闭代理环境
+😼 mihomo 已停止
+😼 终端代理已关闭
+
+❯ clashon -s
+😼 mihomo 已运行
+
+❯ clashoff -e
+😼 终端代理已关闭
 ```
-- 在启停代理内核的同时，同步设置系统代理。
+
+- 默认同步管理代理服务与当前 `Shell` 代理环境变量，覆盖大多数使用场景。
+- 支持按需单独控制：
+  - `-s, --service-only`：仅管理代理服务。
+  - `-e, --env-only`：仅管理代理环境变量。
 
 ### Web 控制台
 
@@ -75,7 +87,7 @@ $ clashmixin -r
 ```
 
 - 通过 `Mixin` 自定义的配置内容会与原始订阅进行深度合并，且 `Mixin` 具有最高优先级，最终生成内核启动时加载的运行时配置。
-- `Mixin` 支持以前置、后置或覆盖的方式，对原始订阅中的规则、节点及策略组进行新增或修改。
+- `Mixin` 支持以前置、后置、覆盖、注入的方式，对原始订阅中的规则、节点及策略组进行新增或修改。[点击查看示例](https://github.com/nelvko/clash-for-linux-install/discussions/562)
 
 ### 升级内核
 ```bash
