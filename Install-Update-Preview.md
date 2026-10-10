@@ -42,8 +42,7 @@ curl -fsSL https://raw.githubusercontent.com/nelvko/clash-for-linux-install/inst
 
 成功迁移后退回旧版，应先备份新版新增数据，使用新版卸载器清理新服务与 Shell 引导，再将 `backups/` 中对应的完整旧目录恢复到迁移前的原路径，并恢复旧服务和 Shell 引导。仓库版本回退不会自动恢复用户目录。
 
-- [候选版使用指南](https://github.com/nelvko/clash-for-linux-install/blob/install-update/docs/guide.md)
-- [回退步骤](https://github.com/nelvko/clash-for-linux-install/blob/install-update/docs/rollback-install-update.md)
-- [发布验收与当前状态](https://github.com/nelvko/clash-for-linux-install/blob/install-update/docs/release-install-update.md)
+- [使用指南](User-Guide)
+- [失败处理与回退](Rollback)
 
 若试用遇到问题，请提供版本提交、安装方式、安装路径、init 类型与相关错误输出，并先去除订阅凭据和访问密钥。

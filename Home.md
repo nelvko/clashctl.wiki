@@ -1,5 +1,7 @@
 > 本页以下说明适用于当前 `master` 旧版。安装/更新重构分支尚未合入 `master`，候选版的安装路径、`start/stop`、`off` 和旧选项变化请参阅 [安装/更新重构候选版](Install-Update-Preview)。
 
+新版文档：[使用指南](User-Guide) · [失败处理与回退](Rollback)。
+
 ## ⌨️ 命令一览
 
 ```bash

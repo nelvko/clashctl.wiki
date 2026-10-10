@@ -5,7 +5,7 @@
 - 为什么没有安装到 `~/.clashctl`？新安装默认使用该目录；已有终端的 `CLASHCTL_HOME` 可能指向旧目录。使用 `--home "$HOME/.clashctl"` 可明确指定搬迁目标。
 - 参数为什么不识别？候选版使用 `--home` 指定目录、`--sub` 指定订阅，旧参数 `--install-dir`、`--subscription` 已移除。
 - 为什么 `off` 后内核还在运行？候选版 `off` 只关闭当前终端代理，停止内核请执行 `clashctl stop`；`on/off` 不再支持 `-e/-s`。
-- 卸载为什么保留 `.clashctl-backups`？该目录保存旧版完整备份和失败现场，供回退与排查使用。确认无需恢复后可自行清理，步骤见[回退说明](https://github.com/nelvko/clash-for-linux-install/blob/install-update/docs/rollback-install-update.md)。
+- 卸载为什么保留 `.clashctl-backups`？该目录保存旧版完整备份和失败现场，供回退与排查使用。确认无需恢复后可自行清理，步骤见[回退说明](Rollback)。
 
 以下内容仍为旧版 `master` 的 FAQ。
 
