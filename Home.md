@@ -23,7 +23,7 @@ Global Options:
 
 💡`clashon` 为 `clashctl on` 的简写形式，`Tab` 补全更方便！以下命令示例统一使用该风格。
 
-### 优雅启停
+### 优雅启停（旧版 master）
 
 ```bash
 $ clashon
@@ -45,6 +45,8 @@ $ clashoff
 - 支持按需单独控制：
   - `-s, --service-only`：仅管理代理服务。
   - `-e, --env-only`：仅管理代理环境变量。
+
+`install-update` 候选版已改为 `on/off` 控制当前终端代理、`start/stop` 启停内核，并移除 `-e/-s` 选项。候选版 `off` 后内核继续运行；要同时关闭，执行 `clashctl stop` 再执行 `clashctl off`。安装与迁移参数见[候选版说明](Install-Update-Preview)。
 
 ### Web 控制台
 
