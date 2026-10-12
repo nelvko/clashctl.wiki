@@ -1,5 +1,0 @@
-- [旧版使用说明](Home)
-- [旧版常见问题](FAQ)
-- [新版使用指南](User-Guide)
-- [安装/更新候选版](Install-Update-Preview)
-- [失败处理与回退](Rollback)

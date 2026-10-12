@@ -1,7 +1,3 @@
-> 本页以下说明适用于当前 `master` 旧版。安装/更新重构分支尚未合入 `master`，候选版的安装路径、`start/stop`、`off` 和旧选项变化请参阅 [安装/更新重构候选版](Install-Update-Preview)。
-
-新版文档：[使用指南](User-Guide) · [失败处理与回退](Rollback)。
-
 ## ⌨️ 命令一览
 
 ```bash
@@ -25,7 +21,7 @@ Global Options:
 
 💡`clashon` 为 `clashctl on` 的简写形式，`Tab` 补全更方便！以下命令示例统一使用该风格。
 
-### 优雅启停（旧版 master）
+### 优雅启停
 
 ```bash
 $ clashon
@@ -47,8 +43,6 @@ $ clashoff
 - 支持按需单独控制：
   - `-s, --service-only`：仅管理代理服务。
   - `-e, --env-only`：仅管理代理环境变量。
-
-`install-update` 候选版已改为 `on/off` 控制当前终端代理、`start/stop` 启停内核，并移除 `-e/-s` 选项。候选版 `off` 后内核继续运行；要同时关闭，执行 `clashctl stop` 再执行 `clashctl off`。安装与迁移参数见[候选版说明](Install-Update-Preview)。
 
 ### Web 控制台
 
