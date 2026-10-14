@@ -1,159 +1,194 @@
+安装与旧版升级请参阅[项目 README](https://github.com/nelvko/clashctl)。本页说明当前版本的常用命令。
+
 ## ⌨️ 命令一览
 
-```bash
-Usage: 
+```text
+Usage:
   clashctl COMMAND [OPTIONS]
 
 Commands:
-    on                    开启代理
-    off                   关闭代理
-    status                内核状况
-    ui                    Web 面板
-    secret                Web 密钥
-    sub                   订阅管理
-    upgrade               升级内核
-    tun                   Tun 模式
-    mixin                 Mixin 配置
+  on                    启用当前终端代理，自动启动内核
+  off                   关闭当前终端代理，保留内核运行
+  start                 仅启动内核
+  stop                  仅停止内核
+  status                内核状态
+  ui                    面板地址
+  sub                   订阅管理
+  node                  节点切换
+  tun                   TUN 模式
+  mixin                 Mixin 配置
+  secret                Web 密钥
+  log                   查看日志
+  upgrade               升级内核
+  update                更新 clashctl
+  version               脚本和内核版本
 
 Global Options:
-    -h, --help            显示帮助信息
+  -h, --help            显示帮助信息
+  -v, --version         显示版本信息
 ```
 
-💡`clashon` 为 `clashctl on` 的简写形式，`Tab` 补全更方便！以下命令示例统一使用该风格。
+`clashon` 等简写仍可使用，以下示例统一采用 `clashctl`。
 
-### 优雅启停
+### 代理与内核启停
+
+| 命令 | 内核 | 当前终端代理 |
+| --- | --- | --- |
+| `clashctl on` | 未运行时自动启动 | 开启 |
+| `clashctl off` | 保持原状 | 关闭 |
+| `clashctl start` | 启动 | 保持原状 |
+| `clashctl stop` | 停止 | 保持原状 |
 
 ```bash
-$ clashon
-😼 mihomo 已启动
-😼 终端代理已启用
+# 启用当前终端代理
+clashctl on
 
-$ clashoff
-😼 mihomo 已停止
-😼 终端代理已关闭
+# 关闭当前终端代理，内核继续运行
+clashctl off
 
-❯ clashon -s
-😼 mihomo 已运行
-
-❯ clashoff -e
-😼 终端代理已关闭
+# 查看内核状态和日志
+clashctl status
+clashctl log
 ```
 
-- 默认同步管理代理服务与当前 `Shell` 代理环境变量，覆盖大多数使用场景。
-- 支持按需单独控制：
-  - `-s, --service-only`：仅管理代理服务。
-  - `-e, --env-only`：仅管理代理环境变量。
+如需同时关闭当前终端代理并停止内核，依次执行：
+
+```bash
+clashctl off
+clashctl stop
+```
+
+代理环境变量只影响当前终端及其后续启动的子进程。其他终端需要各自执行 `clashctl on`；浏览器等应用需要单独配置代理，或按需使用 TUN。停止内核会影响所有使用此内核的客户端。
 
 ### Web 控制台
 
 ```bash
-$ clashui
-╔═══════════════════════════════════════════════╗
-║                😼 Web 控制台                  ║
-║═══════════════════════════════════════════════║
-║                                               ║
-║     🔓 注意放行端口：9090                      ║
-║     🏠 内网：http://192.168.0.1:9090/ui       ║
-║     🌏 公网：http://8.8.8.8:9090/ui          ║
-║     ☁️ 公共：http://board.zash.run.place      ║
-║                                               ║
-╚═══════════════════════════════════════════════╝
+# 查看面板地址；首次使用时按需下载面板资源，并尝试启动内核
+clashctl ui
 
-$ clashsecret mysecret
-😼 密钥更新成功，已重启生效
+# 查看 Web 访问密钥
+clashctl secret
 
-$ clashsecret
-😼 当前密钥：mysecret
+# 修改密钥，重新应用配置并重启内核
+clashctl secret "<新密钥>"
 ```
 
-- 可通过浏览器打开 `Web` 控制台进行可视化操作，例如切换节点、查看日志等。
-- 默认使用 [zashboard](https://github.com/Zephyruso/zashboard) 作为控制台前端，如需更换可自行配置。
-- 若需将控制台暴露到公网，建议定期更换访问密钥，或通过 `SSH` 端口转发方式进行安全访问。
+- 内核需要有效配置才能运行。面板地址和端口以 `clashctl ui` 的实际输出为准，端口冲突时可能调整。
+- 默认使用 [zashboard](https://github.com/Zephyruso/zashboard) 作为控制台前端，可用于切换节点、查看日志等。
+- 远程访问时检查控制器的绑定地址、系统防火墙和云服务器安全组。可通过 SSH 端口转发访问；直接开放公网时，应设置访问密钥并限制访问来源。
 
-### `Mixin` 配置
+### Mixin 配置
 
 ```bash
-$ clashmixin
-😼 查看 Mixin 配置
+# 查看 Mixin 配置
+clashctl mixin
 
-$ clashmixin -e
-😼 编辑 Mixin 配置
+# 编辑 Mixin，保存后重新应用配置并重启内核
+clashctl mixin -e
 
-$ clashmixin -c
-😼 查看原始订阅配置
+# 查看当前订阅配置
+clashctl mixin -c
 
-$ clashmixin -r
-😼 查看运行时配置
+# 查看内核使用的运行配置
+clashctl mixin -r
 ```
 
-- 通过 `Mixin` 自定义的配置内容会与原始订阅进行深度合并，且 `Mixin` 具有最高优先级，最终生成内核启动时加载的运行时配置。
-- `Mixin` 支持以前置、后置、覆盖、注入的方式，对原始订阅中的规则、节点及策略组进行新增或修改。[点击查看示例](https://github.com/nelvko/clash-for-linux-install/discussions/562)
+- Mixin 配置会与当前订阅进行深度合并，且具有更高优先级。
+- 规则支持前置、后置；节点和策略组支持前置、后置及按名称覆盖；策略组还支持节点注入。详见 [Mixin 示例](https://github.com/nelvko/clashctl/discussions/562)。
+- 用户配置位于 `$CLASHCTL_HOME/data/`：`mixin.yaml` 为 Mixin，`config.yaml` 为当前订阅配置，`runtime.yaml` 为合并后的运行配置。
 
-### 升级内核
+### 更新脚本与升级内核
+
 ```bash
-$ clashupgrade
-😼 请求内核升级...
-{"status":"ok"}
-😼 内核升级成功
+# 查看脚本和内核版本
+clashctl version
+
+# 更新 clashctl 脚本和资源，保留用户配置及内核
+clashctl update
+
+# 通过内核 API 升级内核
+clashctl upgrade
+
+# 查看详细升级日志
+clashctl upgrade -v
 ```
-- 升级过程由代理内核自动完成；如需查看详细的升级日志，可添加 `-v` 参数。
-- 建议通过 `clashmixin` 为 `github` 配置代理规则，以避免因网络问题导致请求失败。
+
+- `clashctl update` 使用安装目录 `.env` 中的 `CLASHCTL_UPDATE_BRANCH` 和 `GH_PROXY` 配置。
+- 若旧版没有 `update` 命令，请按项目 README 的安装命令升级，安装器会识别旧版安装并执行迁移。
+- 内核升级由内核自身完成，支持 `--release`（稳定版）和 `--alpha`（测试版）。内核需要能够访问升级下载地址，必要时通过 Mixin 调整 GitHub 的代理规则。
 
 ### 管理订阅
 
-```bash
-$ clashsub -h
-Usage: 
-  clashsub COMMAND [OPTIONS]
+```text
+clashctl sub [命令] [选项]
 
 Commands:
-  add <url>       添加订阅
-  ls              查看订阅
-  del <id>        删除订阅
-  use <id>        使用订阅
-  update [id]     更新订阅
-  log             订阅日志
-
-
-Options:
-  update:
-    --auto        配置自动更新
-    --convert     使用订阅转换
+  add [URL]              添加并校验订阅，默认不启用
+  ls                     列出订阅（别名 list）
+  use [名称]             切换并启用订阅
+  del [名称]             删除订阅（别名 delete）
+  update [名称]          更新订阅，省略名称时更新当前订阅
+  rename [旧名称] [新名称]  重命名订阅
+  log                    查看订阅操作日志
 ```
-
-- 支持添加本地订阅，例如：`file:///root/clashctl/resources/config.yaml`
-- 当订阅链接解析失败或包含特殊字符时，请使用引号包裹以避免被错误解析。
-- 自动更新任务可通过 `crontab -e` 进行修改和管理。
-
-### `Tun` 模式
 
 ```bash
-$ clashtun
-😾 Tun 状态：关闭
+# 添加订阅并立即启用
+clashctl sub add --name "主订阅" --use "<订阅链接>"
 
-$ clashtun on
-😼 Tun 模式已开启
+# 查看订阅名称
+clashctl sub ls
+
+# 更新当前订阅
+clashctl sub update
+
+# 更新全部订阅
+clashctl sub update --all
 ```
 
-- 作用：实现本机及 `Docker` 等容器的所有流量路由到 `clash` 代理、DNS 劫持等。
-- 原理：[clash-verge-rev](https://www.clashverge.dev/guide/term.html#tun)、 [clash.wiki](https://clash.wiki/premium/tun-device.html)。
-- 若订阅中的节点 `server` 使用域名，默认 `mixin.yaml` 已预置 `proxy-server-nameserver`，可避免开启 `Tun` + `fake-ip` 后节点域名被解析为 fake-ip 而导致代理握手失败；如使用自定义 DNS 配置，建议保留该项，并在必要时再配合 `fake-ip-filter`。
-- 注意事项：[#100](https://github.com/nelvko/clash-for-linux-install/issues/100#issuecomment-2782680205)
+- 订阅操作使用名称，以 `clashctl sub ls` 的输出为准。`add --use` 或 `use` 会应用配置，当前终端代理仍需执行 `clashctl on` 开启。
+- 默认先直接校验订阅，失败时尝试转换；`add` 和 `update` 支持 `--raw`（不转换）与 `--convert`（强制转换），两者互斥，且仅对本次操作生效。
+- 支持本地订阅，例如 `clashctl sub add --use "file:///home/user/config.yaml"`。请替换为实际配置文件的绝对路径；远程订阅链接也建议用引号包裹。
+- 更新当前订阅后会重新应用配置。订阅文件和操作日志位于 `$CLASHCTL_HOME/data/`。
+- 当前版本不提供 `--auto` 选项。如需定时更新，可自行通过 cron 或 systemd timer 调用订阅更新命令；非交互任务需使用 Bash，显式设置 `CLASHCTL_HOME`，再加载 `$CLASHCTL_HOME/scripts/cmd/clashctl.sh`。
+- 使用 `clashctl sub -h` 或 `clashctl sub add -h` 查看完整选项。
+
+### TUN 模式
+
+```bash
+# 查看 TUN 状态
+clashctl tun
+
+# 开启或关闭 TUN
+clashctl tun on
+clashctl tun off
+```
+
+- TUN 通过虚拟网卡接管流量，具体范围取决于路由规则、系统权限和网络配置；容器流量是否被接管也取决于这些条件。
+- 默认 Mixin 不覆盖订阅的 DNS 配置。仅在开启 TUN 且订阅与 Mixin 合并后没有 DNS 配置时，运行配置会补入最小 DNS 配置。
+- 使用自定义 DNS 时，应检查节点域名的解析配置，相关选项参阅 [Mihomo DNS 文档](https://wiki.metacubex.one/config/dns/)。
+- 工作原理与配置参阅 [Mihomo TUN 文档](https://wiki.metacubex.one/config/inbound/tun/)，常见环境问题参阅 [Issue #100](https://github.com/nelvko/clashctl/issues/100#issuecomment-2782680205)。
 
 ## 🗑️ 卸载
 
 ```bash
-bash uninstall.sh
+# 清理当前终端的代理环境变量
+clashctl off
+
+# 执行安装目录中的卸载脚本
+bash "$CLASHCTL_HOME/uninstall.sh"
 ```
+
+卸载会删除安装目录、订阅和用户配置，请提前备份需要保留的内容。恢复资料 `.clashctl-backups/` 会保留，确认无需回退后可手动清理。
 
 ## 📖 常见问题
 
-👉 [Wiki · FAQ](https://github.com/nelvko/clash-for-linux-install/wiki/FAQ)
+[Wiki · FAQ](https://github.com/nelvko/clashctl/wiki/FAQ)
 
 ## 🔗 引用
 
-- [clash](https://clash.wiki/)
-- [mihomo](https://github.com/MetaCubeX/mihomo)
-- [subconverter](https://github.com/tindy2013/subconverter)
+- [Clash](https://clash.wiki/)
+- [Mihomo](https://github.com/MetaCubeX/mihomo)
+- [subconverter](https://github.com/asdlokj1qpi233/subconverter)
 - [yq](https://github.com/mikefarah/yq)
 - [zashboard](https://github.com/Zephyruso/zashboard)
